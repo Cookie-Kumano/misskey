@@ -124,4 +124,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=5s --retries=20 CMD ["/bin/bash", "/misskey/healthcheck.sh"]
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["/bin/sh", "-c", "node ./packages/backend/scripts/compile_config.js && exec node ./packages/backend/built/entry.js"]
+CMD ["node", "scripts/start.mjs"]
+
